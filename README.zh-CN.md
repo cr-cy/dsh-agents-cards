@@ -4,6 +4,9 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
+[![npm](https://img.shields.io/npm/v/dsh-agents-cards.svg)](https://www.npmjs.com/package/dsh-agents-cards)
+[![license](https://img.shields.io/npm/l/dsh-agents-cards.svg)](./LICENSE)
+
 `dsh-agents-cards` 是一个 DeepSeek Harness 插件：把指令文件（`AGENTS.md`、`CLAUDE.md` 及其 `.local` 变体）变成**可复用 Markdown 卡片的绑定**。
 
 - 一张卡片 = 一份完整的 Markdown 文档。
@@ -26,7 +29,7 @@
 
 ## 安装
 
-本仓库是一个 DSH **bundle**：`cordis.patch.yml` 注册宿主半（同源 HTTP 路由）与浏览器半（面板）。
+本仓库是一个 DSH **bundle**：`cordis.patch.yml` 注册宿主半（同源 HTTP 路由）与浏览器半（面板）。它已发布为 npm 包 [`dsh-agents-cards`](https://www.npmjs.com/package/dsh-agents-cards)，插件管理器可以直接按包名安装。
 
 1. 通过 DSH 插件管理器安装该 bundle。
 2. 启用后，侧边栏会出现 **指令卡** 入口。

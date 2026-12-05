@@ -1,0 +1,57 @@
+name: Publish
+
+# Auth: the NPM_TOKEN repository secret (granular token with read/write
+# packages). To switch to Trusted Publishing later, remove the token env and
+# the registry-url input, then register this workflow in the npm package
+# settings; provenance works either way.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (for example v0.4.3)
+        required: true
+
+permissions:
+  contents: write # attach the tarball to the release
+  id-token: write # npm provenance / Trusted Publishing
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Check version against tag
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::package.json is $version but the tag is $TAG"
+            exit 1
+          fi
+
+      - run: npm run check
+      - run: npm test
+      - run: npm pack
+
+      - name: Publish to npm
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Attach the tarball to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: gh release upload "$TAG" ./*.tgz --clobber

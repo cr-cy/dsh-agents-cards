@@ -4,6 +4,9 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
+[![npm](https://img.shields.io/npm/v/dsh-agents-cards.svg)](https://www.npmjs.com/package/dsh-agents-cards)
+[![license](https://img.shields.io/npm/l/dsh-agents-cards.svg)](./LICENSE)
+
 `dsh-agents-cards` is a DeepSeek Harness plugin that treats instruction files — `AGENTS.md`, `CLAUDE.md`, and their `.local` variants — as **bindings to reusable Markdown cards**.
 
 - One card is one complete Markdown document.
@@ -26,7 +29,7 @@
 
 ## Install
 
-This repository is a DSH **bundle**: `cordis.patch.yml` registers the host half (same-origin HTTP routes) and the browser half (the panel).
+This repository is a DSH **bundle**: `cordis.patch.yml` registers the host half (same-origin HTTP routes) and the browser half (the panel). It is published on npm as [`dsh-agents-cards`](https://www.npmjs.com/package/dsh-agents-cards), so the plugin manager can install it by package name.
 
 1. Install the bundle through the DSH plugin manager.
 2. Enable it. A sidebar entry named **Instruction cards** appears.
