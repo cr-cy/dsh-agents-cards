@@ -1,0 +1,64 @@
+{
+  "name": "dsh-agents-cards",
+  "version": "0.4.2",
+  "description": "DeepSeek Harness plugin that manages AGENTS.md instruction files as reusable Markdown cards: bind, adopt, search, and back up, with no markers written into your repository.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "locale/*.json",
+    "docs",
+    "test",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.1 <0.3.0",
+    "node": ">=22.19.0"
+  },
+  "icon": "icon.svg",
+  "scripts": {
+    "check": "node --check index.js && node --check lib/binding.js && node --check lib/store.js && node --check lib/paths.js && node --check lib/files.js && node --check lib/locations.js && node --check lib/scan.js && node --check lib/routes.js && node --check client.js",
+    "test": "node test/binding.test.mjs && node test/store.test.mjs && node test/scan.test.mjs && node test/routes.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "agents-md",
+    "instructions",
+    "cards"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "slots",
+        "locale",
+        "connection"
+      ]
+    }
+  }
+}
+
+
+
+
+

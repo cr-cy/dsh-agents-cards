@@ -1,0 +1,8 @@
+{
+  "meta": {
+    "title": "指令卡仓库",
+    "description": "把 AGENTS.md 当文档管理：一张卡片就是一份 Markdown，每个指令文件同时只放一张；支持收编、启用、停用、检索与批量管理。",
+    "detail": "docs/DETAIL.zh-CN.md"
+  },
+  "nav": "指令卡"
+}

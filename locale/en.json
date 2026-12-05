@@ -1,0 +1,8 @@
+{
+  "meta": {
+    "title": "Instruction cards",
+    "description": "AGENTS.md as documents: one card is one Markdown file, each instruction file holds one card at a time, with adopt, bind, unbind, search and bulk actions.",
+    "detail": "docs/DETAIL.md"
+  },
+  "nav": "Instruction cards"
+}

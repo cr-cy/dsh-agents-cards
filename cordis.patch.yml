@@ -1,0 +1,10 @@
+# dsh-agents-cards — bundle patch
+#
+# Host half registers same-origin routes under /-/agents-cards/* through
+# ctx.webServer and reuses ctx.connection's trust fence. Client half adds the
+# "Instruction cards" sidebar panel (cards, workspaces, health, settings).
+
+- insert:
+    - id: agents-cards
+      name: dsh-agents-cards
+      config: {}
