@@ -198,8 +198,9 @@ test/             # node:test 测试
 ## 开发
 
 ```sh
-npm run check   # 对每个入口做语法检查
-npm test        # 绑定、存储、扫描、路由四组测试
+npm run check      # 对每个入口做语法检查
+npm test           # 绑定、存储、扫描、路由四组测试
+node test/e2e.mjs  # 端到端冒烟：真实 HTTP 服务 + 真实文件（54 项）
 ```
 
 浏览器半是由宿主加载的普通 ES 模块，没有构建步骤。

@@ -40,7 +40,8 @@
   "icon": "icon.svg",
   "scripts": {
     "check": "node --check index.js && node --check lib/binding.js && node --check lib/store.js && node --check lib/paths.js && node --check lib/files.js && node --check lib/locations.js && node --check lib/scan.js && node --check lib/routes.js && node --check client.js",
-    "test": "node test/binding.test.mjs && node test/store.test.mjs && node test/scan.test.mjs && node test/routes.test.mjs"
+    "test": "node test/binding.test.mjs && node test/store.test.mjs && node test/scan.test.mjs && node test/routes.test.mjs",
+    "e2e": "node test/e2e.mjs"
   },
   "keywords": [
     "dsh",

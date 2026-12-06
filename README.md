@@ -198,8 +198,9 @@ test/             # node:test suites
 ## Development
 
 ```sh
-npm run check   # syntax check every entry point
-npm test        # binding, store, scan and route suites
+npm run check      # syntax check every entry point
+npm test           # binding, store, scan and route suites
+node test/e2e.mjs  # end-to-end smoke: real HTTP server, real files (54 checks)
 ```
 
 The browser half is a plain ES module loaded by the host; there is no build step.
