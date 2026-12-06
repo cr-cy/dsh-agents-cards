@@ -1,9 +1,8 @@
 name: Publish
 
-# Auth: the NPM_TOKEN repository secret (granular token with read/write
-# packages). To switch to Trusted Publishing later, remove the token env and
-# the registry-url input, then register this workflow in the npm package
-# settings; provenance works either way.
+# Auth: npm Trusted Publishing (OIDC). No token is used; this workflow must be
+# registered as a trusted publisher on the npm package, and `id-token: write`
+# must stay enabled so provenance can be signed.
 
 on:
   release:
