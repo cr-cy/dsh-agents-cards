@@ -5,7 +5,7 @@
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
 [![npm](https://img.shields.io/npm/v/dsh-agents-cards.svg)](https://www.npmjs.com/package/dsh-agents-cards)
-[![license](https://img.shields.io/npm/l/dsh-agents-cards.svg)](./LICENSE)
+[![license](https://img.shields.io/npm/l/dsh-agents-cards.svg?v=1)](./LICENSE)
 
 `dsh-agents-cards` 是一个 DeepSeek Harness 插件：把指令文件（`AGENTS.md`、`CLAUDE.md` 及其 `.local` 变体）变成**可复用 Markdown 卡片的绑定**。
 

@@ -5,7 +5,7 @@
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
 [![npm](https://img.shields.io/npm/v/dsh-agents-cards.svg)](https://www.npmjs.com/package/dsh-agents-cards)
-[![license](https://img.shields.io/npm/l/dsh-agents-cards.svg)](./LICENSE)
+[![license](https://img.shields.io/npm/l/dsh-agents-cards.svg?v=1)](./LICENSE)
 
 `dsh-agents-cards` is a DeepSeek Harness plugin that treats instruction files — `AGENTS.md`, `CLAUDE.md`, and their `.local` variants — as **bindings to reusable Markdown cards**.
 
