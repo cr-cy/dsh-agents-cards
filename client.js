@@ -2083,12 +2083,15 @@ window.__ModuleLoader__.load({
       }
 
       // A click that lands anywhere outside the detail pane ends the editing
-      // session; clicking inside it (fields, buttons, padding) must not.
+      // session; clicking inside it (fields, buttons, padding) must not. Elements
+      // that operate in place inside the list — the split divider, the drag
+      // handle — opt out with `data-ac-keep-editor`.
       useEffect(() => {
         if (editingKey === null) return undefined
         const onDown = (event) => {
           const detail = detailRef.current
           if (detail && detail.contains(event.target)) return
+          if (event.target?.closest?.('[data-ac-keep-editor]')) return
           setEditingKey(null)
         }
         document.addEventListener('mousedown', onDown, true)
@@ -2206,7 +2209,7 @@ window.__ModuleLoader__.load({
 
       return h(
         'div',
-        { className: 'ac-view', 'data-dsh-plugin': 'agents-cards' },
+        { className: 'ac-view', spellCheck: false, 'data-dsh-plugin': 'agents-cards' },
         h(
           'div',
           { className: 'ac-panel' },
@@ -2485,6 +2488,7 @@ window.__ModuleLoader__.load({
                                       })
                                     : h('span', {
                                         className: 'ac-drag-handle',
+                                        'data-ac-keep-editor': '',
                                         draggable: true,
                                         title: L.dragHint,
                                         'aria-label': L.dragHint,
@@ -2515,6 +2519,7 @@ window.__ModuleLoader__.load({
                       ),
                       h('div', {
                         className: 'ac-divider',
+                        'data-ac-keep-editor': '',
                         role: 'separator',
                         'aria-orientation': 'vertical',
                         title: L.resizeHint,
@@ -2783,7 +2788,7 @@ window.__ModuleLoader__.load({
         if (this.state.error) {
           return h(
             'div',
-            { className: 'ac-view' },
+            { className: 'ac-view', spellCheck: false },
             h(
               'div',
               { className: 'ac-panel' },

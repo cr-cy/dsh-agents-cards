@@ -61,6 +61,23 @@ test('a second init does not migrate twice and keeps library order', async () =>
   await fsp.rm(root, { recursive: true, force: true })
 })
 
+test('display order written by reorder survives a reload', async () => {
+  const root = await fsp.mkdtemp(path.join(os.tmpdir(), 'cards-order-'))
+  const library = new CardLibrary({ rootDir: root })
+  await library.init()
+  const first = await library.create({ name: 'A', body: 'a' })
+  const second = await library.create({ name: 'B', body: 'b' })
+  const third = await library.create({ name: 'C', body: 'c' })
+
+  await library.reorder([third.id, first.id, second.id])
+
+  const reloaded = new CardLibrary({ rootDir: root })
+  await reloaded.init()
+  assert.deepEqual(reloaded.list().map((card) => card.id), [third.id, first.id, second.id])
+
+  await fsp.rm(root, { recursive: true, force: true })
+})
+
 test('binding cache round trips and is keyed by file', async () => {
   const root = await fsp.mkdtemp(path.join(os.tmpdir(), 'cards-bind-'))
   const library = new CardLibrary({ rootDir: root })
