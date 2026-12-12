@@ -1,6 +1,6 @@
 {
   "name": "dsh-agents-cards",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "DeepSeek Harness plugin that manages AGENTS.md instruction files as reusable Markdown cards: bind, adopt, search, and back up, with no markers written into your repository.",
   "license": "MIT",
   "repository": {
@@ -66,8 +66,3 @@
     }
   }
 }
-
-
-
-
-
