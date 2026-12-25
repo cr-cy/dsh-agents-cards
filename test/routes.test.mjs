@@ -805,6 +805,35 @@ test('confirmation switches default to on and persist per kind', async () => {
   await call('POST', '/-/agents-cards/settings', { settings: { confirm: { adopt: true, disable: true, overwrite: true, backups: true } } })
 })
 
+test('the registered route requires host authentication', () => {
+  assert.equal(handlers[0].auth, 'required')
+})
+
+test('a host without connection.requestRejection (DSH 0.3) still serves the route', async () => {
+  const original = ctx.connection
+  ctx.connection = {}
+  try {
+    const { status, payload } = await call('GET', '/-/agents-cards/workspaces')
+    assert.equal(status, 200)
+    assert.equal(payload.ok, true)
+  } finally {
+    ctx.connection = original
+  }
+})
+
+test('a rejecting connection fence blocks the route before the handler (DSH 0.2)', async () => {
+  const original = ctx.connection
+  ctx.connection = { requestRejection: () => 403 }
+  try {
+    const res = mockResponse()
+    await handlers[0].handler(mockRequest('GET', '/-/agents-cards/workspaces'), res)
+    assert.equal(res.statusCode, 403)
+    assert.equal(res.body, '')
+  } finally {
+    ctx.connection = original
+  }
+})
+
 test.after(async () => {
   await fsp.rm(projectRoot, { recursive: true, force: true })
   await fsp.rm(home, { recursive: true, force: true })

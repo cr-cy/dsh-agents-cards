@@ -24,7 +24,7 @@
 
 ## Requirements
 
-- DeepSeek Harness desktop `0.2.x` (the bundle declares `>=0.2.1-rc.1 <0.3.0`)
+- DeepSeek Harness desktop `0.2.x` or `0.3.x` (the bundle declares `>=0.2.1-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`)
 - Node.js `>=22.19.0` for development only
 
 ## Install
